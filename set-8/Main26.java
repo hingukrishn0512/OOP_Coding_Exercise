@@ -1,18 +1,31 @@
 import java.io.*;
 
-class Main26 {
-    public static void main(String[] args) throws Exception {
-        BufferedReader br = new BufferedReader(new FileReader(args[0]));
-        int lines=0, words=0, chars=0;
+class main26 {
+    public static void main(String[] args) {
+        int lines = 0, words = 0, chars = 0;
 
-        String line;
-        while((line=br.readLine())!=null){
-            lines++;
-            words += line.split(" ").length;
-            chars += line.length();
+        try (BufferedReader br = new BufferedReader(new FileReader(args[0]))) {
+
+            String line;
+
+            while ((line = br.readLine()) != null) {
+                lines++;
+
+                // count words
+                String[] w = line.trim().split("\\s+");
+                if (line.trim().length() > 0)
+                    words += w.length;
+
+                // count characters (including spaces)
+                chars += line.length();
+            }
+
+            System.out.println("Lines: " + lines);
+            System.out.println("Words: " + words);
+            System.out.println("Characters: " + chars);
+
+        } catch (Exception e) {
+            System.out.println("Error: " + e);
         }
-
-        br.close();
-        System.out.println(lines+" "+words+" "+chars);
     }
 }
